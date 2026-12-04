@@ -1,4 +1,4 @@
-// Lee canal/estable.json (carga firmada en base64) y arma el botón de descarga.
+// Lee canal/estable.json (o beta.json si aún no hay estable) y arma el botón de descarga.
 // La firma la verifica la app al actualizarse; la landing solo muestra lo publicado.
 (function () {
   var PREFIJO = 'https://github.com/SESO-Consultores/factum-releases/releases/download/';
@@ -17,20 +17,30 @@
     return JSON.parse(new TextDecoder('utf-8').decode(bytes));
   }
 
-  fetch('canal/estable.json', { cache: 'no-store' })
-    .then(function (r) {
-      if (!r.ok) throw new Error('sin manifiesto');
-      return r.json();
-    })
-    .then(function (sobre) {
+  function leerCanal(canal) {
+    return fetch('canal/' + canal + '.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) {
+        // Solo la falta del estable da paso a la beta; otro fallo no.
+        if (canal === 'estable' && r.status === 404) return leerCanal('beta');
+        throw new Error('sin manifiesto');
+      }
+      return r.json().then(function (sobre) {
+        return { sobre: sobre, beta: canal === 'beta' };
+      });
+    });
+  }
+
+  leerCanal('estable')
+    .then(function (leido) {
+      var sobre = leido.sobre;
       var carga = decodificar(sobre.carga);
       if (String(carga.url).indexOf(PREFIJO) !== 0 || !/^[0-9a-f]{64}$/.test(carga.sha256)) {
         throw new Error('manifiesto no válido');
       }
       boton.href = carga.url;
-      boton.textContent = 'Descargar versión ' + carga.version + ' (' + megabytes(carga.tamano) + ')';
+      boton.textContent = 'Descargar ' + (leido.beta ? 'beta ' : 'versión ') + carga.version + ' (' + megabytes(carga.tamano) + ')';
       boton.hidden = false;
-      estado.textContent = 'Versión ' + carga.version + ' · ' + new Date(carga.fecha).toLocaleDateString('es-GT');
+      estado.textContent = (leido.beta ? 'Versión de prueba (beta) ' : 'Versión ') + carga.version + ' · ' + new Date(carga.fecha).toLocaleDateString('es-GT');
       notas.textContent = carga.notas || '';
       huella.textContent = 'SHA-256: ' + carga.sha256;
     })
