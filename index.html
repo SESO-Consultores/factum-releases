@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SESO Factum</title>
+    <meta name="description" content="Análisis de facturas FEL para CaseWare IDEA." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <span class="marca">SESO Factum</span>
+      <a class="boton boton--chico" href="#descarga">Descargar</a>
+    </header>
+
+    <main>
+      <section class="portada">
+        <h1>Análisis de facturas FEL para CaseWare IDEA</h1>
+        <p class="lead">
+          Carga los DTE de la SAT, publícalos en IDEA y corre pruebas forenses y fiscales sobre ellos, con un
+          encargo que guarda cada paso.
+        </p>
+        <a class="boton" href="#descarga">Descargar para Windows</a>
+      </section>
+
+      <section class="rejilla" aria-label="Qué hace">
+        <article>
+          <h2>Carga masiva</h2>
+          <p>Lee miles de XML de compras, ventas y terceros, descarta duplicados y deja un informe de errores.</p>
+        </article>
+        <article>
+          <h2>Panel del encargo</h2>
+          <p>Totales, notas de crédito restadas, meses, tipos de documento y principales contrapartes.</p>
+        </article>
+        <article>
+          <h2>Dentro de IDEA</h2>
+          <p>Las bases quedan en el proyecto abierto de IDEA, listas para tus propias pruebas.</p>
+        </article>
+      </section>
+
+      <section class="descarga" id="descarga">
+        <h2>Descarga</h2>
+        <p id="estado-descarga" role="status">Buscando la versión más reciente…</p>
+        <a class="boton" id="boton-descarga" href="#descarga" hidden>Descargar</a>
+        <p class="notas" id="huella"></p>
+        <p class="notas" id="notas"></p>
+      </section>
+    </main>
+
+    <footer class="pie">© 2026 SESO Consultores, S.A. · Se instala por usuario, sin permisos de administrador.</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
